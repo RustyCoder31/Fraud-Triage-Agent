@@ -1,0 +1,7 @@
+# environment and caches
+.venv/
+__pycache__/
+*.pyc
+
+# data stays local (third party, and it holds the sealed years)
+data/
