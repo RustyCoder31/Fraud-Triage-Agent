@@ -44,7 +44,7 @@ class MaskingSession:
                     cleaned[k] = self.mask_id(v, "DOM")
                 elif k == "linked_accounts" and isinstance(v, list):
                     cleaned[k] = [self.mask_id(item, "ACC") for item in v]
-                elif k == "analyst_notes" and isinstance(v, str):
+                elif k == "analyst_note" and isinstance(v, str):
                     cleaned[k] = self.scrub_text(v)
                 else:
                     cleaned[k] = self.sanitize_payload(v)
