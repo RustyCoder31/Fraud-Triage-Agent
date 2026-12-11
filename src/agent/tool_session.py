@@ -5,8 +5,15 @@ from agent.policy_search import search_policies
 
 
 class Alert_Handler:
-    def __init__(self, alert: dict):
+    def __init__(
+        self,
+        alert: dict,
+        note_override: str | None = None,
+        policy_search_fn=None,
+    ):
 
+        self.note_override = note_override
+        self.policy_search_fn = policy_search_fn or search_policies
         self.alert_tx_id = int(alert["tx_id"])
         self.alert_tx_dt = int(alert["tx_dt"])
         self.alert_account_id = alert["account_id"]
@@ -30,10 +37,14 @@ class Alert_Handler:
         return self.masker.sanitize_payload(merged_payload)
 
     def check_account_profile(self) -> dict:
+        """Fetch the masked customer profile and analyst note for this alert."""
         raw_result = get_account_profile(self.alert_account_id)
+        if self.note_override is not None:
+            raw_result = {**raw_result, "analyst_note": self.note_override}
         return self._wrap(raw_result, f"prof:{self.masked_account_id}")
 
     def check_transaction_history(self) -> dict:
+        """Fetch prior transactions for this account before the alert timestamp."""
         raw_result = get_transaction_history(self.alert_account_id, self.alert_tx_dt)
         wrapped = self._wrap(raw_result, f"hist:{self.masked_account_id}@{self.alert_tx_dt}")
         for wrapped_tx in wrapped.get("transactions", []):
@@ -42,7 +53,13 @@ class Alert_Handler:
         return wrapped
 
     def check_device_history(self) -> dict:
+        """Fetch prior transactions and linked accounts for this alert's device."""
         raw_result = get_device_history(self.alert_device_id, self.alert_tx_dt)
+        if raw_result.get("linked_account_count", 0) > 1:
+                    raw_result = {
+                        **raw_result,
+                        "device_id_note": "Coarse device+OS+browser signature; shared accounts do not prove one physical device.",
+                    }
         wrapped = self._wrap(raw_result, f"dev:{self.masked_device_id}@{self.alert_tx_dt}")
         for wrapped_linked_acc in wrapped.get("linked_accounts", []):
             if wrapped_linked_acc != self.masked_account_id:
@@ -55,7 +72,8 @@ class Alert_Handler:
 
 
     def check_linked_account_history(self, masked_account_id: str) -> dict:
-        if masked_account_id not in self.allowed_linked_accounts:
+        """Fetch prior transactions and linked accounts for this alert's coarse device+OS+browser signature (not a unique handset)."""
+        if not isinstance(masked_account_id, str) or masked_account_id not in self.allowed_linked_accounts:
             return {
                 "status": "unauthorized",
                 "message": f"Account '{masked_account_id}' is not an authorized linked account for this alert."
@@ -72,7 +90,8 @@ class Alert_Handler:
 
 
     def search_fraud_policy(self, query: str) -> dict:
-        matches = search_policies(query, top_k=3)
+        """Search fraud SOP policy rules relevant to the query."""
+        matches = self.policy_search_fn(query, top_k=3)
         for m in matches:
             self.issued_record_ids.add(m["record_id"])
         return self.masker.sanitize_payload({"query": query, "matches": matches})
