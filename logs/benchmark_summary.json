@@ -1,0 +1,13 @@
+{
+  "attempts": 52,
+  "succeeded": 50,
+  "failed": 2,
+  "failure_rate": 0.0385,
+  "retries": 0,
+  "median_latency_ms_ok": 4693.8,
+  "p95_latency_ms_ok": 5817.1,
+  "median_latency_ms_all": 4693.8,
+  "avg_prompt_tokens_per_dossier": 8036.5,
+  "avg_output_tokens_per_dossier": 821.9,
+  "billed_usd": 0.0
+}

@@ -1,0 +1,61 @@
+tx_id,side,source_id,statement,human_label,judge_label
+3431380,for,dev:DEV_001@11302885,"Device DEV_001 is linked to multiple accounts, indicating potential shared device usage.",1,1
+3431476,for,dev:DEV_001@11305000,Device ID DEV_001 is associated with multiple linked accounts.,1,1
+3431439,for,dev:DEV_001@11304340,"Device DEV_001 has multiple linked accounts, indicating potential shared device usage or risk.",1,1
+3431022,for,dev:DEV_001@11296131,"Device DEV_001 is linked to 160 distinct accounts, exceeding the fraud ring threshold of 3 distinct accounts prior to the alert timestamp.",0,1
+3430819,for,dev:unk@11292226,Device telemetry is missing for this transaction.,1,1
+3431599,for,dev:DEV_001@11307243,Device DEV_001 has been previously linked to an alternative account ACC_002.,0,1
+3429917,for,dev:unk@11247519,Device telemetry is missing and returns unk status.,0,1
+3429950,for,dev:DEV_001@11250420,Device DEV_001 has been linked to multiple different accounts.,1,1
+3431456,for,dev:DEV_001@11304628,"Device DEV_001 is linked to multiple accounts, suggesting shared or multi-user hardware.",0,1
+3429983,for,dev:DEV_001@11254611,Device DEV_001 is linked across 375 multiple accounts in device telemetry history.,1,1
+3430094,for,dev:DEV_001@11273996,Device DEV_001 is linked to 47 multiple accounts indicating a shared browser or fingerprint signature.,1,0
+3429931,for,dev:DEV_001@11249187,"Device DEV_001 is linked to multiple accounts, suggesting potential shared device usage or browser fingerprinting overlap.",1,1
+3431036,for,dev:DEV_001@11296373,"The device ID DEV_001 has been linked to 137 distinct accounts prior to the transaction timestamp, exceeding the threshold of 3 under POL-10.",0,1
+3429909,for,dev:DEV_001@11247072,"The device ID DEV_001 is linked to numerous other accounts, suggesting potential shared device usage or risk patterns.",1,1
+3429942,for,dev:DEV_001@11250100,Device DEV_001 has been linked to 2 distinct accounts prior to the alert timestamp.,1,1
+3430951,against,prof:ACC_001,The account has zero prior chargebacks and an established history with 311 transactions.,0,0
+3431452,for,prof:ACC_001,Account ACC_001 has prior chargebacks on record.,1,1
+3430003,against,prof:ACC_001,"Account ACC_001 has zero prior chargebacks and an account age over 365 days, benefiting from clean tenure offset.",1,1
+3430027,against,prof:ACC_001,Account has a clean history with zero prior chargebacks.,1,1
+3430150,against,prof:ACC_001,"Account ACC_001 is established with an account age of 1,761 days and zero prior chargebacks.",1,1
+3429979,against,prof:ACC_001,The account ACC_001 has zero prior chargebacks and an established history of higher transaction amounts.,0,0
+3430814,for,prof:ACC_001,"Customer updated billing email address after travel notice, which can sometimes precede account alterations.",1,1
+3430098,against,prof:ACC_001,The account ACC_001 has zero prior chargebacks and an active transaction history.,0,1
+3430147,against,prof:ACC_001,Account ACC_001 is well-established with an account age of 1761 days and zero prior chargebacks.,1,1
+3431599,against,prof:ACC_001,Account ACC_001 has a long tenure of 1379 days with zero prior chargebacks.,1,1
+3431463,against,prof:ACC_001,Account ACC_001 has a long tenure of 491 days with standard KYC tier.,1,1
+3431334,against,prof:ACC_001,Account ACC_001 has an enhanced KYC tier and zero prior chargebacks.,1,1
+3430094,against,prof:ACC_001,Account ACC_001 has enhanced KYC tier and an account age of 292 days.,1,1
+3430621,against,prof:ACC_001,Account ACC_001 has a long tenure of 1761 days with standard KYC tier and zero prior chargebacks.,1,1
+3431699,against,prof:ACC_001,Account ACC_001 has a long tenure of 1634 days and enhanced KYC status.,1,1
+3429979,against,hist:ACC_001@11254148,Historical transactions on the account show past purchases exceeding the current transaction amount.,1,1
+3431698,against,hist:ACC_001@11308968,Transaction history shows frequent and regular prior transactions consistent with the current amount.,1,1
+3432101,for,hist:ACC_001@11316762,The transaction amount of 226.0 is slightly elevated compared to some smaller historical transactions.,1,0
+3429942,against,hist:ACC_001@11250100,Transaction amount 26.191 is well within normal spend ranges and prior transaction history for the account.,1,1
+3429950,against,hist:ACC_001@11250420,The transaction amount of 35.412 is consistent with prior transaction history for the account.,1,1
+3430867,against,hist:ACC_001@11293155,The account has extensive historical transaction volume for product code W.,1,1
+3430067,against,hist:ACC_001@11272350,Transaction amount 29.264 aligns closely with the account's historical average transaction amount of 30.70.,1,
+3430991,against,hist:ACC_001@11295597,Transaction amount is in line with historical purchases for product W.,1,1
+3431699,against,hist:ACC_001@11308974,Account ACC_001 has completed 395 prior transactions with a historical average amount of 240.42.,1,1
+3430910,against,hist:ACC_001@11293909,The customer has a robust transaction history with 365 prior transactions.,1,1
+3431891,against,hist:ACC_001@11312485,The transaction amount of 38.732 is aligned with the account's prior average transaction amount.,1,1
+3429931,against,hist:ACC_001@11249187,The account has an extensive prior transaction history showing regular purchase patterns consistent with the current transaction amount.,1,1
+3430147,against,hist:ACC_001@11276932,The transaction amount of 10.0 is consistent with the account's prior transaction history and average spend.,1,1
+3429909,against,hist:ACC_001@11247072,Prior transaction history indicates legitimate account usage and established tenure.,0,0
+3430819,against,hist:ACC_001@11292226,The transaction amount of $28.95 is in line with previous transaction patterns.,1,1
+3431163,for,POL-10,Multiple accounts linked to the same device trigger POL-10 for potential fraud ring activity.,1,1
+3431463,for,POL-10,"Device DEV_001 has been linked to multiple distinct accounts, triggering POL-10.",1,1
+3429983,for,POL-05,"Account ACC_001 is on standard KYC tier and executing a single transaction above $400, meeting POL-05 thresholds.",1,0
+3430098,for,POL-10,The alert meets the threshold for multi-account device linkage under fraud ring policy.,1,1
+3431891,for,POL-10,The device has been used by 3 or more distinct accounts prior to the alert.,1,1
+3432101,against,POL-07,"The transaction uses physical retail product code W, which carries lower risk compared to digital goods.",1,1
+3430027,against,POL-11,Product code W represents standard physical retail rather than high-risk digital goods.,1,0
+3432018,against,hist:ACC_001@11314768,Product code W represents physical retail or standard transactions with lower inherent risk than digital goods.,0,0
+3430150,for,dev:DEV_001@11277000,"Device DEV_001 is linked to multiple accounts, which can be an indicator of shared device or multi-account risk.",1,1
+3431463,for,prof:ACC_001,Account ACC_001 has a history of prior chargebacks.,1,1
+3431334,against,hist:ACC_001@11302096,Transaction amount 7.869 is well below historical average transaction amounts for this account.,1,0
+3431452,for,dev:DEV_001@11304538,Device DEV_001 is associated with multiple linked accounts.,1,1
+3431452,against,prof:ACC_001,Account ACC_001 has a long tenure of 491 days and standard KYC tier.,1,1
+3429909,for,hist:ACC_001@11247072,The transaction amount of 200.0 exceeds the account's prior average and maximum transaction amount of 50.0.,1,0
+3431432,for,dev:DEV_001@11304215,"The device DEV_001 has been linked to multiple different accounts, suggesting it may be a shared device or proxy signature.",1,1

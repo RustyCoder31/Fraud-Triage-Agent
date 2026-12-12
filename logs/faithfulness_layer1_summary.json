@@ -1,0 +1,45 @@
+{
+  "dossiers": 50,
+  "total_claims": 170,
+  "source_id_valid_rate": 1.0,
+  "completeness_rate": 0.96,
+  "unmatched_number_flags": 6,
+  "sample_number_flags": [
+    {
+      "tx_id": 3430003,
+      "source_id": "prof:ACC_001",
+      "num": 365.0,
+      "statement": "Account ACC_001 has zero prior chargebacks and an account age over 365 days, benefiting from clean tenure offset."
+    },
+    {
+      "tx_id": 3431439,
+      "source_id": "prof:ACC_001",
+      "num": 400.0,
+      "statement": "Account profile indicates standard KYC tier and account age over 400 days."
+    },
+    {
+      "tx_id": 3431022,
+      "source_id": "dev:DEV_001@11296131",
+      "num": 3.0,
+      "statement": "Device DEV_001 is linked to 160 distinct accounts, exceeding the fraud ring threshold of 3 distinct accounts prior to the alert timestamp."
+    },
+    {
+      "tx_id": 3431036,
+      "source_id": "dev:DEV_001@11296373",
+      "num": 3.0,
+      "statement": "The device ID DEV_001 has been linked to 137 distinct accounts prior to the transaction timestamp, exceeding the threshold of 3 under POL-10."
+    },
+    {
+      "tx_id": 3431036,
+      "source_id": "dev:DEV_001@11296373",
+      "num": 10.0,
+      "statement": "The device ID DEV_001 has been linked to 137 distinct accounts prior to the transaction timestamp, exceeding the threshold of 3 under POL-10."
+    },
+    {
+      "tx_id": 3431163,
+      "source_id": "dev:DEV_001@11298444",
+      "num": 3.0,
+      "statement": "The device ID DEV_001 has been linked to 3 or more distinct accounts prior to the alert timestamp."
+    }
+  ]
+}

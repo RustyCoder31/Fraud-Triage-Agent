@@ -1,0 +1,12 @@
+{
+  "judged": 59,
+  "judge_support_rate": 0.8305,
+  "paired_with_human": 59,
+  "agreement_rate": 0.7966,
+  "confusion": {
+    "human_1_judge_1": 43,
+    "human_0_judge_0": 4,
+    "human_1_judge_0": 6,
+    "human_0_judge_1": 6
+  }
+}
