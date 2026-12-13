@@ -3,11 +3,12 @@ import duckdb
 import json
 from agent import tool_session
 from agent.tool_session import Alert_Handler
+import os
+from pathlib import Path
 
-
-
-
-DB_PATH = Path("data/processed/fraud.duckdb")
+DB_PATH = Path(os.getenv("DB_PATH", "data/processed/fraud.duckdb"))
+if not DB_PATH.exists() and Path("data/processed/demo.duckdb").exists():
+    DB_PATH = Path("data/processed/demo.duckdb")
 
 
 
