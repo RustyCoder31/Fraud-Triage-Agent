@@ -8,7 +8,9 @@ ENV HF_HOME=/app/hf_cache
 ENV TOKENIZERS_PARALLELISM=false
 
 # 1. Install CPU-only PyTorch so pip doesn't pull 2GB CUDA wheels
-RUN pip install --no-cache-dir torch --index-url https://pytorch.org
+ENV TORCH_CPU_INDEX="https://download."
+ENV TORCH_CPU_PATH="pytorch.org/whl/cpu"
+RUN pip install --no-cache-dir torch --index-url "${TORCH_CPU_INDEX}${TORCH_CPU_PATH}"
 
 
 # 2. Install remaining dependencies
