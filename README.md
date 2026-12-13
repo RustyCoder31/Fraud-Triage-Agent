@@ -170,32 +170,39 @@ Judge cost: about 56,000 prompt tokens for the 59 calls. This evaluation cost is
 
 ## Run it
 
+You need Python 3.12, Node.js 20 or newer and a Gemini API key. The commands are for Windows PowerShell.
+
 ```powershell
 # 1. Clone and install Python dependencies
-git clone https://github.com
+git clone https://github.com/RustyCoder31/Fraud-Triage-Agent.git
 cd Fraud-Triage-Agent
 python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
+.venv\Scripts\activate
 pip install -r requirements.txt
 
-# 2. Run offline tests against the committed demo database
-PYTHONPATH=src DB_PATH=data/processed/demo.duckdb pytest -v
+# 2. Run the offline tests against the committed demo database
+$env:PYTHONPATH = "src"
+$env:DB_PATH = "data/processed/demo.duckdb"
+pytest -v
 
 # 3. Add your Gemini API key and start the FastAPI backend (port 8000)
-echo "GEMINI_API_KEY=your_api_key_here" > .env
-PYTHONPATH=src DB_PATH=data/processed/demo.duckdb uvicorn api.main:app --reload
+Set-Content .env "GEMINI_API_KEY=your_api_key_here" -Encoding ascii
+uvicorn api.main:app --reload
+```
 
-# 4. In a second terminal, start the React dashboard (port 5173)
+In a second terminal, from the project folder:
+
+```powershell
+# 4. Start the React dashboard (port 5173)
 cd frontend
 npm install
-echo "VITE_API_URL=http://127.0.0.1:8000" > .env
+Set-Content .env "VITE_API_URL=http://127.0.0.1:8000" -Encoding ascii
 npm run dev
 ```
 
+On macOS or Linux, activate with `source .venv/bin/activate`, set variables with `export NAME=value`, and create the `.env` files with `echo`.
 
-The agent needs an LLM API key in a local `.env` file. Never commit it.
-
-Dashboard: from the folder that holds the React app, run `npm install` and `npm run dev`. Set `VITE_API_URL` to the FastAPI address to enable the Run live agent button; without it the app shows only the saved case files. The static build is hosted on Vercel and the API on Render.
+`VITE_API_URL` enables the Run live agent button. Without it the dashboard shows only the saved case files. The first live run downloads the embedding model, so it takes longer. Never commit `.env`. The hosted dashboard is on Vercel and the API on Render.
 
 ## Limitations
 
