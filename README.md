@@ -171,12 +171,27 @@ Judge cost: about 56,000 prompt tokens for the 59 calls. This evaluation cost is
 ## Run it
 
 ```powershell
+# 1. Clone and install Python dependencies
+git clone https://github.com
+cd Fraud-Triage-Agent
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-# put train_transaction.csv and train_identity.csv in data/raw/
-# build data/processed/fraud.duckdb with build_db.py
-python -m src.ranking.train_ranker
-pytest
+
+# 2. Run offline tests against the committed demo database
+PYTHONPATH=src DB_PATH=data/processed/demo.duckdb pytest -v
+
+# 3. Add your Gemini API key and start the FastAPI backend (port 8000)
+echo "GEMINI_API_KEY=your_api_key_here" > .env
+PYTHONPATH=src DB_PATH=data/processed/demo.duckdb uvicorn api.main:app --reload
+
+# 4. In a second terminal, start the React dashboard (port 5173)
+cd frontend
+npm install
+echo "VITE_API_URL=http://127.0.0.1:8000" > .env
+npm run dev
 ```
+
 
 The agent needs an LLM API key in a local `.env` file. Never commit it.
 
