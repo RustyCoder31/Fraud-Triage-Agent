@@ -10,6 +10,7 @@ ENV TOKENIZERS_PARALLELISM=false
 # 1. Install CPU-only PyTorch so pip doesn't pull 2GB CUDA wheels
 RUN pip install --no-cache-dir torch --index-url https://pytorch.org
 
+
 # 2. Install remaining dependencies
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
