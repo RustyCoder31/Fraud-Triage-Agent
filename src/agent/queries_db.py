@@ -1,7 +1,10 @@
 import duckdb
 from pathlib import Path
+import os
+DB_PATH = os.getenv("DB_PATH", "data/processed/fraud.duckdb")
 
-DB_PATH = Path("data/processed/fraud.duckdb")
+
+# DB_PATH = Path("data/processed/fraud.duckdb")
 
 def get_account_profile(account_id: str) -> dict:
     with duckdb.connect(str(DB_PATH), read_only=True) as con:
